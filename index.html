@@ -377,7 +377,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .bk-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .bk-slot{min-height:56px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:16px;color:var(--navy-900);cursor:pointer;display:grid;place-content:center;gap:1px;line-height:1.15;transition:all .15s}
 .bk-slot small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9A6A06}
-.bk-slot:hover{border-color:var(--navy-700)}
+.bk-slot:hover:not(:disabled){border-color:var(--navy-700)}
+.bk-slot:disabled{background:#F3F5F9;color:#9AA4BB;border-style:dashed;cursor:not-allowed}
+.bk-slot:disabled small{color:#9AA4BB}
 .bk-slot[aria-pressed="true"]{background:var(--navy-700);border-color:var(--navy-700);color:#fff}
 .bk-slot[aria-pressed="true"] small{color:var(--gold)}
 .bk-empty{grid-column:1/-1;padding:18px 20px;border-radius:14px;background:var(--gold-100);color:var(--navy-900);font-weight:500}
@@ -1340,10 +1342,10 @@ button,input,select,textarea{font:inherit;color:inherit}
   render();
 
   // ---------- Agenda de citas ----------
-  // Los correos se envían con FormSubmit (formsubmit.co): la cita llega a este correo
-  // y el cliente recibe una confirmación automática en el correo que escribe.
-  var BOOKING_EMAIL = 'yoav.naturman123@gmail.com';
-  var BOOKING_ENDPOINT = 'https://formsubmit.co/ajax/' + BOOKING_EMAIL;
+  // Las citas se envían al Apps Script "Citas Automecanix" (Google), que las guarda en la hoja
+  // "Citas Automecanix", controla el cupo por horario y envía los correos al cliente y al negocio.
+  var BOOKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwopu5_wgstJerrxYgvYd8eXEXAPvgPBCr90CEhnCOewJ_z3FGKiVgVTBUNUM4BjI4b/exec';
+  var busy = {};   // horarios llenos por sucursal y fecha: { 'Liberia|2026-12-09': [540, 570] }
   var OPEN_MIN = 8 * 60;                       // abre 8:00 a. m.
   function closeMin(dow){ return dow === 0 ? 0 : (dow === 6 ? 12 * 60 : 17 * 60); } // dom cerrado · sáb 12:00 · L-V 5:00 p. m.
   var STEP_MIN = 30, LEAD_MIN = 60, MAX_DAYS = 60;
@@ -1472,9 +1474,18 @@ button,input,select,textarea{font:inherit;color:inherit}
         e.textContent = 'No quedan horarios con tiempo suficiente para sus servicios ese día. Elija otra fecha.';
         box.appendChild(e);
       }
+      var full = busy[bk.branch + '|' + bk.date] || [];
+      if (bk.time !== null && full.indexOf(bk.time) >= 0) { bk.time = null; renderSummary(); }
       list.forEach(function(s){
         var b = document.createElement('button'); b.type = 'button'; b.className = 'bk-slot';
         b.setAttribute('aria-pressed', String(s === bk.time));
+        if (full.indexOf(s) >= 0) {
+          b.disabled = true;
+          var t0 = document.createElement('span'); t0.textContent = fmtTime(s); b.appendChild(t0);
+          var f0 = document.createElement('small'); f0.textContent = 'Lleno'; b.appendChild(f0);
+          b.setAttribute('aria-label', fmtTime(s) + ', sin espacio');
+          box.appendChild(b); return;
+        }
         var t = document.createElement('span'); t.textContent = fmtTime(s); b.appendChild(t);
         var tight = close - (s + bk.minutes) < 30;
         if (tight) { var sm = document.createElement('small'); sm.textContent = 'Ajustado'; b.appendChild(sm); }
@@ -1491,6 +1502,18 @@ button,input,select,textarea{font:inherit;color:inherit}
       } else {
         note.textContent = '«Ajustado» significa que sus servicios terminan cerca de la hora de cierre.';
       }
+    }
+
+    function loadBusy(){
+      var key = bk.branch + '|' + bk.date, sub = $('bk-slots-sub');
+      if (!bk.branch || !bk.date || BOOKING_ENDPOINT.indexOf('http') !== 0) return;
+      var base = sub.textContent;
+      sub.textContent = base + ' Consultando disponibilidad…';
+      fetch(BOOKING_ENDPOINT + '?action=busy&branch=' + encodeURIComponent(bk.branch) + '&date=' + encodeURIComponent(bk.date))
+        .then(function(r){ return r.json(); })
+        .then(function(res){ if (res && res.ok) { busy[key] = (res.full || []).map(Number); } })
+        .catch(function(){})
+        .then(function(){ if (bk.step === 3 && key === bk.branch + '|' + bk.date) renderSlots(); });
     }
 
     // ----- Navegación -----
@@ -1516,7 +1539,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       nav.hidden = step === 5;
       renderNextBtn();
       if (step === 2) renderCal();
-      if (step === 3) renderSlots();
+      if (step === 3) { renderSlots(); loadBusy(); }
       errBox.textContent = '';
       if (focus) {
         var h = booker.querySelector('[data-panel="' + step + '"] .bk-title');
@@ -1562,39 +1585,30 @@ button,input,select,textarea{font:inherit;color:inherit}
       if (!validForm()) return;
       var d = bookingData();
       if ($('bk-hp').value) { done(d); return; } // probable spam: no se envía
-      var when = fmtDate(d.date).toLowerCase() + ' a las ' + fmtTime(d.time);
       var payload = {
-        _subject: 'Nueva cita: ' + d.name + ' · ' + fmtDate(d.date) + ' ' + fmtTime(d.time) + ' · ' + d.branch,
-        _template: 'table',
-        _captcha: 'false',
-        _autoresponse: 'Hola ' + d.name + ', su cita en Automecanix ' + d.branch + ' quedó registrada para el ' + when +
-          ' (hora de Costa Rica). Servicios: ' + d.services.join(', ') + '. Tiempo estimado: ' + fmtDur(d.minutes) +
-          ', listo aprox. a las ' + fmtTime(d.time + d.minutes) + ' Vehículo: ' + d.vehicle + ', placa ' + d.plate +
-          '. Si necesita cambiar o cancelar su cita, escríbanos por WhatsApp al 6058-8972. ¡Gracias por elegir Automecanix!',
-        'Nombre': d.name,
-        'email': d.email,
-        'Teléfono': d.phone,
-        'Servicios': d.services.join(', '),
-        'Tiempo estimado': fmtDur(d.minutes),
-        'Sucursal': d.branch,
-        'Fecha': fmtDate(d.date),
-        'Hora': fmtTime(d.time),
-        'Termina aprox.': fmtTime(d.time + d.minutes),
-        'Vehículo': d.vehicle,
-        'Placa': d.plate,
-        'Comentario': d.notes || '—'
+        name: d.name, email: d.email, phone: d.phone, plate: d.plate, vehicle: d.vehicle, notes: d.notes,
+        branch: d.branch, date: d.date, time: d.time, minutes: d.minutes, services: d.services,
+        dateText: fmtDate(d.date), timeText: fmtTime(d.time), endText: fmtTime(d.time + d.minutes), _honey: ''
       };
       btnNext.disabled = true; btnNext.textContent = 'Enviando…';
       var ctrl = ('AbortController' in window) ? new AbortController() : null;
-      var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 20000);
+      var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 30000);
       try {
-        var r = await fetch(BOOKING_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined });
-        var res = await r.json().catch(function(){ return {}; });
-        if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || 'error');
-        done(d);
+        var r = await fetch(BOOKING_ENDPOINT, { method: 'POST', body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined });
+        var res = await r.json();
+        if (res && res.ok) { done(d); return; }
+        var code = res && res.error;
+        if (code === 'full') {
+          var key = d.branch + '|' + d.date; busy[key] = (busy[key] || []).concat([d.time]);
+          bk.time = null; renderSummary(); show(3, true);
+          errBox.textContent = 'Ese horario se acaba de llenar. Elija otra hora, por favor.';
+          return;
+        }
+        if (code === 'limit') throw { userMsg: 'Ya registramos varias citas con este correo hoy.' };
+        throw {};
       } catch (e) {
         errBox.innerHTML = '';
-        errBox.appendChild(document.createTextNode('No pudimos registrar su cita en este momento. '));
+        errBox.appendChild(document.createTextNode((e && e.userMsg ? e.userMsg + ' ' : 'No pudimos registrar su cita en este momento. ')));
         var a = document.createElement('a'); a.href = waLink(waText(d)); a.target = '_blank'; a.rel = 'noopener';
         a.textContent = 'Envíela por WhatsApp y se la confirmamos.'; errBox.appendChild(a);
       } finally {
