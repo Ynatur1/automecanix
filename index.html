@@ -180,15 +180,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .bf{min-height:46px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:15px;cursor:pointer;color:var(--navy-700);transition:all .2s}
 .bf:hover{border-color:var(--navy-700)}
 .bf[aria-pressed="true"]{background:var(--navy-700);border-color:var(--navy-700);color:#fff}
-.brand-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.brand-tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:176px;padding:22px 22px 20px;border-radius:var(--r);background:var(--navy-900);color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .25s ease,box-shadow .25s ease}
+.brand-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.brand-tile{position:relative;display:flex;flex-direction:column;gap:14px;padding:16px 16px 18px;border-radius:var(--r);background:var(--navy-900);color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .25s ease,box-shadow .25s ease}
 .brand-tile::before{content:"";position:absolute;right:-36px;bottom:-36px;width:120px;height:120px;border-radius:50%;border:18px solid rgba(255,183,27,.12);z-index:-1;transition:transform .35s ease}
 .brand-tile:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
 .brand-tile:hover::before{transform:scale(1.25)}
 .brand-tile[hidden]{display:none}
-.bt-cat{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.bt-cat{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .bt-cat svg{width:16px;height:16px}
-.bt-name{font-family:var(--cond);font-weight:800;font-size:clamp(30px,2.8vw,40px);line-height:.95;text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
+.bt-logo{display:grid;place-items:center;height:96px;padding:14px 16px;border-radius:12px;background:#fff}
+.bt-logo img{max-width:100%;max-height:68px;min-height:0;width:auto;height:auto;object-fit:contain}
+.bt-logo--dark{background:#000}
+.bt-name{font-family:var(--cond);font-weight:800;font-size:clamp(26px,2.4vw,34px);line-height:.95;text-transform:uppercase;letter-spacing:.01em;color:var(--navy-700);text-align:center;overflow-wrap:anywhere}
 .bt-go{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#C6D1EE}
 .bt-go svg{width:16px;height:16px;transition:transform .25s}
 .brand-tile:hover .bt-go{color:var(--gold)}
@@ -197,7 +200,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brand-note svg{width:20px;height:20px;flex:none;color:var(--navy-600);margin-top:2px}
 .brand-note a{color:var(--navy-600);font-weight:700}
 @media (max-width:1080px){.brand-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){.brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.brand-tile{min-height:150px;padding:18px 16px}.brand-filters{margin-top:-28px}}
+@media (max-width:640px){.brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.brand-tile{padding:12px 12px 14px;gap:12px}.bt-logo{height:76px;padding:10px 12px}.bt-logo img{max-height:56px}.brand-filters{margin-top:-28px}}
 
 /* ---------- Specialties (tabs) ---------- */
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
@@ -687,57 +690,87 @@ button,input,select,textarea{font:inherit;color:inherit}
         <button class="bf" type="button" aria-pressed="false" data-cat="llantas">Llantas</button>
         <button class="bf" type="button" aria-pressed="false" data-cat="lubricantes">Lubricantes</button>
         <button class="bf" type="button" aria-pressed="false" data-cat="baterias">Baterías</button>
-        <button class="bf" type="button" aria-pressed="false" data-cat="filtros">Filtros</button>
+        <button class="bf" type="button" aria-pressed="false" data-cat="filtros">Filtros y escobillas</button>
     </div>
     <div class="brand-grid" id="brand-grid">
       <a class="brand-tile reveal" data-cat="llantas" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos Dunlop.">
         <span class="bt-cat"><svg aria-hidden="true"><use href="#i-tire"/></svg>Llantas</span>
-        <b class="bt-name">Dunlop</b>
+        <span class="bt-logo"><img src="assets/marcas/dunlop.png" alt="Dunlop" width="560" height="94" loading="lazy" decoding="async"></span>
         <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
       <a class="brand-tile reveal" data-cat="llantas" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos Falken.">
         <span class="bt-cat"><svg aria-hidden="true"><use href="#i-tire"/></svg>Llantas</span>
-        <b class="bt-name">Falken</b>
+        <span class="bt-logo"><img src="assets/marcas/falken.png" alt="Falken" width="560" height="63" loading="lazy" decoding="async"></span>
         <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
       <a class="brand-tile reveal" data-cat="llantas" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos Maxxis.">
         <span class="bt-cat"><svg aria-hidden="true"><use href="#i-tire"/></svg>Llantas</span>
-        <b class="bt-name">Maxxis</b>
+        <span class="bt-logo"><img src="assets/marcas/maxxis.png" alt="Maxxis" width="368" height="88" loading="lazy" decoding="async"></span>
         <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
       <a class="brand-tile reveal" data-cat="llantas" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos BKT.">
         <span class="bt-cat"><svg aria-hidden="true"><use href="#i-tire"/></svg>Llantas</span>
-        <b class="bt-name">BKT</b>
+        <span class="bt-logo"><img src="assets/marcas/bkt.png" alt="BKT" width="560" height="256" loading="lazy" decoding="async"></span>
+        <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="brand-tile reveal" data-cat="llantas" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos Sumitomo.">
+        <span class="bt-cat"><svg aria-hidden="true"><use href="#i-tire"/></svg>Llantas</span>
+        <span class="bt-logo"><img src="assets/marcas/sumitomo.png" alt="Sumitomo" width="433" height="61" loading="lazy" decoding="async"></span>
+        <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="brand-tile reveal" data-cat="llantas" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos Roadx.">
+        <span class="bt-cat"><svg aria-hidden="true"><use href="#i-tire"/></svg>Llantas</span>
+        <span class="bt-logo"><img src="assets/marcas/roadx.png" alt="Roadx" width="560" height="74" loading="lazy" decoding="async"></span>
+        <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="brand-tile reveal" data-cat="llantas" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos Aplus.">
+        <span class="bt-cat"><svg aria-hidden="true"><use href="#i-tire"/></svg>Llantas</span>
+        <span class="bt-logo"><img src="assets/marcas/aplus.png" alt="Aplus" width="391" height="62" loading="lazy" decoding="async"></span>
+        <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="brand-tile reveal" data-cat="llantas" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos Chaoyang.">
+        <span class="bt-cat"><svg aria-hidden="true"><use href="#i-tire"/></svg>Llantas</span>
+        <span class="bt-logo"><img src="assets/marcas/chaoyang.png" alt="Chaoyang" width="463" height="61" loading="lazy" decoding="async"></span>
         <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
       <a class="brand-tile reveal" data-cat="lubricantes" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos Repsol.">
         <span class="bt-cat"><svg aria-hidden="true"><use href="#i-drop"/></svg>Lubricantes</span>
-        <b class="bt-name">Repsol</b>
+        <span class="bt-logo"><img src="assets/marcas/repsol.png" alt="Repsol" width="560" height="147" loading="lazy" decoding="async"></span>
         <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
       <a class="brand-tile reveal" data-cat="lubricantes" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos Mannol.">
         <span class="bt-cat"><svg aria-hidden="true"><use href="#i-drop"/></svg>Lubricantes</span>
-        <b class="bt-name">Mannol</b>
+        <span class="bt-logo"><img src="assets/marcas/mannol.png" alt="Mannol" width="560" height="114" loading="lazy" decoding="async"></span>
         <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
       <a class="brand-tile reveal" data-cat="lubricantes" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos SuperS.">
         <span class="bt-cat"><svg aria-hidden="true"><use href="#i-drop"/></svg>Lubricantes</span>
-        <b class="bt-name">SuperS</b>
-        <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      </a>
-      <a class="brand-tile reveal" data-cat="baterias" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos Full Power.">
-        <span class="bt-cat"><svg aria-hidden="true"><use href="#i-battery"/></svg>Baterías</span>
-        <b class="bt-name">Full Power</b>
+        <span class="bt-logo"><b class="bt-name">SuperS</b></span>
         <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
       <a class="brand-tile reveal" data-cat="baterias" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos PowerMax.">
         <span class="bt-cat"><svg aria-hidden="true"><use href="#i-battery"/></svg>Baterías</span>
-        <b class="bt-name">PowerMax</b>
+        <span class="bt-logo"><img src="assets/marcas/powermax.png" alt="PowerMax" width="560" height="285" loading="lazy" decoding="async"></span>
+        <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="brand-tile reveal" data-cat="baterias" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos Turman.">
+        <span class="bt-cat"><svg aria-hidden="true"><use href="#i-battery"/></svg>Baterías</span>
+        <span class="bt-logo"><img src="assets/marcas/turman.png" alt="Turman" width="560" height="88" loading="lazy" decoding="async"></span>
+        <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="brand-tile reveal" data-cat="baterias" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos Full Power.">
+        <span class="bt-cat"><svg aria-hidden="true"><use href="#i-battery"/></svg>Baterías</span>
+        <span class="bt-logo"><b class="bt-name">Full Power</b></span>
         <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
       <a class="brand-tile reveal" data-cat="filtros" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos Millard.">
         <span class="bt-cat"><svg aria-hidden="true"><use href="#i-clip"/></svg>Filtros</span>
-        <b class="bt-name">Millard</b>
+        <span class="bt-logo"><img src="assets/marcas/millard.png" alt="Millard" width="421" height="120" loading="lazy" decoding="async"></span>
+        <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="brand-tile reveal" data-cat="filtros" href="https://wa.me/50660588972" data-wa="Hola Automecanix, quiero cotizar productos Larsson.">
+        <span class="bt-cat"><svg aria-hidden="true"><use href="#i-clip"/></svg>Escobillas</span>
+        <span class="bt-logo bt-logo--dark"><img src="assets/marcas/larsson.png" alt="Larsson" width="560" height="87" loading="lazy" decoding="async"></span>
         <span class="bt-go">Cotizar<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
     </div>
