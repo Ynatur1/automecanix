@@ -134,9 +134,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero-meta{display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:6px;color:#C6D1EE;font-size:15px}
 .hero-meta span{display:inline-flex;align-items:center;gap:8px}
 .hero-meta svg{width:18px;height:18px;color:var(--gold)}
-.hero-visual{position:relative;aspect-ratio:1/1;max-width:600px;width:100%;justify-self:end}
-.tire{width:100%;height:100%;animation:spin 60s linear infinite;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
-@keyframes spin{to{transform:rotate(360deg)}}
+.hero-visual{position:relative;max-width:620px;width:100%;justify-self:end;align-self:center}
+.hero-tires{display:block;width:100%;height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.55)) contrast(1.05)}
 .hero-glow{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(255,183,27,.22),transparent 65%);z-index:-1}
 .pill{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(0,30,71,.72);border:1px solid rgba(255,183,27,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:#fff;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);animation:float 6s ease-in-out infinite}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:block}
@@ -496,7 +495,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .tire,.pill,.marquee-track,.float-wa::before{animation:none}
+  .pill,.marquee-track,.float-wa::before{animation:none}
   .js .reveal{opacity:1;transform:none;transition:none}
   *{transition-duration:.01ms!important}
 }
@@ -597,55 +596,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 
     <div class="hero-visual" aria-hidden="true">
       <div class="hero-glow"></div>
-      <svg class="tire" viewBox="-260 -260 520 520">
-        <defs>
-          <radialGradient id="rubberG" r="0.5">
-            <stop offset="0.6" stop-color="#151A2C"/>
-            <stop offset="0.92" stop-color="#0B0E19"/>
-            <stop offset="1" stop-color="#05070D"/>
-          </radialGradient>
-          <linearGradient id="rimG" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#F4F6FB"/>
-            <stop offset="0.5" stop-color="#AEB8CC"/>
-            <stop offset="1" stop-color="#6E7A93"/>
-          </linearGradient>
-          <path id="sidewall" d="M -197 0 A 197 197 0 1 1 197 0 A 197 197 0 1 1 -197 0"/>
-          <g id="spoke">
-            <path d="M-11 -50 L-24 -136 Q0 -146 24 -136 L11 -50 Z" fill="url(#rimG)"/>
-            <path d="M0 -58 L0 -130" stroke="#FFB71B" stroke-width="3"/>
-          </g>
-        </defs>
-        <circle r="252" fill="url(#rubberG)"/>
-        <circle r="241" fill="none" stroke="#232B45" stroke-width="20" stroke-dasharray="17 9"/>
-        <circle r="229" fill="none" stroke="#05070D" stroke-width="3"/>
-        <circle r="214" fill="none" stroke="#1D2338" stroke-width="1.5"/>
-        <text font-family="Barlow Condensed, Arial Narrow, sans-serif" font-style="normal" font-weight="800" font-size="23" letter-spacing="3" fill="#FFB71B">
-          <textPath href="#sidewall" textLength="1228" lengthAdjust="spacing">AUTOMECANIX • SÍ HAY LA LLANTA QUE TU VEHÍCULO NECESITA • 265/70 R17 • CENTRO AUTOMOTRIZ •</textPath>
-        </text>
-        <circle r="178" fill="none" stroke="#1D2338" stroke-width="1.5"/>
-        <circle r="166" fill="#0B0F1E"/>
-        <circle r="160" fill="url(#rimG)"/>
-        <circle r="148" fill="#081130"/>
-        <circle r="118" fill="#2A3350"/>
-        <circle r="102" fill="none" stroke="#0B1020" stroke-width="7" stroke-dasharray="3 13"/>
-        <circle r="84" fill="none" stroke="#0B1020" stroke-width="7" stroke-dasharray="3 13"/>
-        <circle r="62" fill="#1E2640"/>
-        <use href="#spoke"/>
-        <use href="#spoke" transform="rotate(72)"/>
-        <use href="#spoke" transform="rotate(144)"/>
-        <use href="#spoke" transform="rotate(216)"/>
-        <use href="#spoke" transform="rotate(288)"/>
-        <circle r="148" fill="none" stroke="#FFB71B" stroke-width="5"/>
-        <circle r="54" fill="url(#rimG)"/>
-        <g fill="#2A3350">
-          <circle cx="18.8" cy="-25.9" r="6"/><circle cx="30.4" cy="9.9" r="6"/><circle cx="0" cy="32" r="6"/><circle cx="-30.4" cy="9.9" r="6"/><circle cx="-18.8" cy="-25.9" r="6"/>
-        </g>
-        <circle r="19" fill="#002E6D" stroke="#FFB71B" stroke-width="3"/>
-        <circle r="6" fill="#FFB71B"/>
-      </svg>
-      <span class="pill pill-1"><i></i>Repsol Lubricants</span>
+      <picture>
+        <source srcset="assets/llantas-portada.webp" type="image/webp">
+        <img class="hero-tires" src="assets/llantas-portada.png" alt="" width="895" height="718" fetchpriority="high" decoding="async">
+      </picture>
+      <span class="pill pill-1"><i></i>BKT</span>
       <span class="pill pill-2"><i></i>Dunlop</span>
-      <span class="pill pill-3"><i></i>Falken</span>
+      <span class="pill pill-3"><i></i>Maxxis</span>
     </div>
   </div>
 
