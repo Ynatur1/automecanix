@@ -815,7 +815,7 @@ button,input,select,textarea{font:inherit;color:inherit}
         <span class="eyebrow reveal">Agenda tu cita</span>
         <h2 class="h2 reveal d1" id="book-title">Reserva tu espacio <em>en línea.</em></h2>
       </div>
-      <p class="lead reveal d2">Elige los servicios, la sucursal, el día y la hora. Te enviamos la confirmación a tu correo y nuestro equipo recibe tu cita de inmediato.</p>
+      <p class="lead reveal d2">Elige los servicios, la sucursal, el día y la hora. Tu solicitud nos llega por WhatsApp y te confirmamos la cita por ahí mismo.</p>
     </div>
 
     <div class="booker reveal" id="booker">
@@ -878,11 +878,10 @@ button,input,select,textarea{font:inherit;color:inherit}
         <!-- Paso 4: datos -->
         <form class="bk-panel" data-panel="4" id="bk-form" novalidate aria-labelledby="bk-t4" hidden>
           <h3 class="bk-title" id="bk-t4" tabindex="-1">Tus datos y tu vehículo</h3>
-          <p class="bk-sub">Te enviaremos la confirmación de la cita a tu correo.</p>
+          <p class="bk-sub">Al terminar se abre WhatsApp con tu cita lista para enviarnos. Te confirmamos por ahí.</p>
           <div class="bk-form">
             <div class="field full"><label for="bk-name">Nombre completo <span class="req">*</span></label><input class="input" id="bk-name" name="name" type="text" autocomplete="name" required></div>
             <div class="field"><label for="bk-phone">Teléfono <span class="req">*</span></label><input class="input" id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="8888-8888" required></div>
-            <div class="field"><label for="bk-email">Correo electrónico <span class="req">*</span></label><input class="input" id="bk-email" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" required></div>
             <div class="field"><label for="bk-plate">Placa <span class="req">*</span></label><input class="input" id="bk-plate" name="plate" type="text" autocomplete="off" placeholder="ABC-123" required></div>
             <div class="field"><label for="bk-make">Marca <span class="req">*</span></label><input class="input" id="bk-make" name="make" type="text" autocomplete="off" placeholder="Toyota" required></div>
             <div class="field"><label for="bk-model">Modelo <span class="req">*</span></label><input class="input" id="bk-model" name="model" type="text" autocomplete="off" placeholder="Hilux" required></div>
@@ -896,11 +895,10 @@ button,input,select,textarea{font:inherit;color:inherit}
         <!-- Paso 5: listo -->
         <div class="bk-panel bk-done" data-panel="5" hidden>
           <span class="ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
-          <h3 class="bk-title" id="bk-t5" tabindex="-1">¡Cita registrada!</h3>
-          <p class="bk-sub" id="bk-done-text">Te enviamos la confirmación a tu correo.</p>
+          <h3 class="bk-title" id="bk-t5" tabindex="-1">¡Ya casi! Envíanos tu cita</h3>
+          <p class="bk-sub" id="bk-done-text">Abrimos WhatsApp con los datos de tu cita. Toca «Enviar» y te confirmamos por ahí.</p>
           <div class="bk-done-actions">
-            <button class="btn btn-gold" type="button" id="bk-ics"><svg aria-hidden="true"><use href="#i-clip"/></svg>Agregar a mi calendario</button>
-            <a class="btn btn-outline" id="bk-done-wa" href="https://wa.me/50660588972" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+            <a class="btn btn-gold" id="bk-done-wa" href="https://wa.me/50660588972" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Abrir WhatsApp de nuevo</a>
           </div>
           <button class="bk-link" type="button" id="bk-again">Agendar otra cita</button>
         </div>
@@ -1191,7 +1189,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div class="faq-list">
       <details class="reveal" open>
         <summary>¿Cómo agendo una cita?<span class="plus"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-        <p>En la sección «Agenda tu cita»: elige los servicios, la sucursal, la fecha y la hora, y completa tus datos. Te llega la confirmación a tu correo. Para cambiar o cancelar tu cita, escríbenos por WhatsApp al 6058-8972.</p>
+        <p>En la sección «Agenda tu cita»: elige los servicios, la sucursal, la fecha y la hora, y completa tus datos. Se abre WhatsApp con tu cita lista: envíala y te confirmamos por ahí. Para cambiar o cancelar tu cita, escríbenos por WhatsApp al 6058-8972.</p>
       </details>
       <details class="reveal">
         <summary>¿Cómo puedo cotizar?<span class="plus"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
@@ -1417,9 +1415,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   render();
 
   // ---------- Agenda de citas ----------
-  // Las citas se envían al Apps Script "Citas Automecanix" (Google), que las guarda en la hoja
-  // "Citas Automecanix", controla el cupo por horario y envía los correos al cliente y al negocio.
-  var BOOKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwopu5_wgstJerrxYgvYd8eXEXAPvgPBCr90CEhnCOewJ_z3FGKiVgVTBUNUM4BjI4b/exec';
+  // Las citas se envían por WhatsApp al 6058-8972; el equipo las confirma por ahí.
   var busy = {};   // horarios llenos por sucursal y fecha: { 'Liberia|2026-12-09': [540, 570] }
   var OPEN_MIN = 8 * 60;                       // abre 8:00 a. m.
   function closeMin(dow){ return dow === 0 ? 0 : (dow === 6 ? 12 * 60 : 17 * 60); } // dom cerrado · sáb 12:00 · L-V 5:00 p. m.
@@ -1579,26 +1575,16 @@ button,input,select,textarea{font:inherit;color:inherit}
       }
     }
 
-    function loadBusy(){
-      var key = bk.branch + '|' + bk.date, sub = $('bk-slots-sub');
-      if (!bk.branch || !bk.date || BOOKING_ENDPOINT.indexOf('http') !== 0) return;
-      var base = sub.textContent;
-      sub.textContent = base + ' Consultando disponibilidad…';
-      fetch(BOOKING_ENDPOINT + '?action=busy&branch=' + encodeURIComponent(bk.branch) + '&date=' + encodeURIComponent(bk.date))
-        .then(function(r){ return r.json(); })
-        .then(function(res){ if (res && res.ok) { busy[key] = (res.full || []).map(Number); } })
-        .catch(function(){})
-        .then(function(){ if (bk.step === 3 && key === bk.branch + '|' + bk.date) renderSlots(); });
-    }
+    function loadBusy(){}
 
     // ----- Navegación -----
     function renderNextBtn(){
       var last = bk.step === 4;
       btnNext.innerHTML = '';
       var u = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); u.setAttribute('aria-hidden', 'true');
-      var use = document.createElementNS('http://www.w3.org/2000/svg', 'use'); use.setAttribute('href', last ? '#i-check' : '#i-arrow'); u.appendChild(use);
+      var use = document.createElementNS('http://www.w3.org/2000/svg', 'use'); use.setAttribute('href', last ? '#i-wa' : '#i-arrow'); u.appendChild(use);
       btnNext.className = 'btn ' + (last ? 'btn-gold' : 'btn-navy');
-      btnNext.appendChild(document.createTextNode(last ? 'Confirmar cita' : 'Continuar'));
+      btnNext.appendChild(document.createTextNode(last ? 'Enviar por WhatsApp' : 'Continuar'));
       btnNext.appendChild(u);
     }
     function show(step, focus){
@@ -1636,7 +1622,6 @@ button,input,select,textarea{font:inherit;color:inherit}
       form.querySelectorAll('[aria-invalid]').forEach(function(el){ el.removeAttribute('aria-invalid'); });
       if (v('bk-name').length < 3) return fail('Escribe tu nombre completo.', $('bk-name'));
       if (v('bk-phone').replace(/\D/g, '').length < 8) return fail('Escribe un teléfono de 8 dígitos.', $('bk-phone'));
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('bk-email'))) return fail('Escribe un correo válido para enviarte la confirmación.', $('bk-email'));
       if (v('bk-plate').length < 3) return fail('Escribe la placa del vehículo.', $('bk-plate'));
       if (!v('bk-make')) return fail('Escribe la marca del vehículo.', $('bk-make'));
       if (!v('bk-model')) return fail('Escribe el modelo del vehículo.', $('bk-model'));
@@ -1646,7 +1631,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     }
     function bookingData(){
       return {
-        name: v('bk-name'), phone: v('bk-phone'), email: v('bk-email'), plate: v('bk-plate').toUpperCase(),
+        name: v('bk-name'), phone: v('bk-phone'), plate: v('bk-plate').toUpperCase(),
         vehicle: v('bk-make') + ' ' + v('bk-model') + ' ' + v('bk-year'), notes: v('bk-notes'),
         services: bk.services.slice(), minutes: bk.minutes, branch: bk.branch, date: bk.date, time: bk.time
       };
@@ -1654,47 +1639,21 @@ button,input,select,textarea{font:inherit;color:inherit}
     function waText(d){
       return 'Hola Automecanix, quiero agendar una cita:\n• Servicios: ' + d.services.join(', ') + '\n• Sucursal: ' + d.branch +
         '\n• Fecha: ' + fmtDate(d.date) + '\n• Hora: ' + fmtTime(d.time) + '\n• Vehículo: ' + d.vehicle + ', placa ' + d.plate +
-        '\n• Nombre: ' + d.name + ' · ' + d.phone;
+        '\n• Nombre: ' + d.name + ' · ' + d.phone + (d.notes ? '\n• Comentario: ' + d.notes : '');
     }
-    async function submitBooking(){
+    function submitBooking(){
       if (!validForm()) return;
       var d = bookingData();
-      if ($('bk-hp').value) { done(d); return; } // probable spam: no se envía
-      var payload = {
-        name: d.name, email: d.email, phone: d.phone, plate: d.plate, vehicle: d.vehicle, notes: d.notes,
-        branch: d.branch, date: d.date, time: d.time, minutes: d.minutes, services: d.services,
-        dateText: fmtDate(d.date), timeText: fmtTime(d.time), endText: fmtTime(d.time + d.minutes), _honey: ''
-      };
-      btnNext.disabled = true; btnNext.textContent = 'Enviando…';
-      var ctrl = ('AbortController' in window) ? new AbortController() : null;
-      var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 30000);
-      try {
-        var r = await fetch(BOOKING_ENDPOINT, { method: 'POST', body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined });
-        var res = await r.json();
-        if (res && res.ok) { done(d); return; }
-        var code = res && res.error;
-        if (code === 'full') {
-          var key = d.branch + '|' + d.date; busy[key] = (busy[key] || []).concat([d.time]);
-          bk.time = null; renderSummary(); show(3, true);
-          errBox.textContent = 'Ese horario se acaba de llenar. Elige otra hora, por favor.';
-          return;
-        }
-        if (code === 'limit') throw { userMsg: 'Ya registramos varias citas con este correo hoy.' };
-        throw {};
-      } catch (e) {
-        errBox.innerHTML = '';
-        errBox.appendChild(document.createTextNode((e && e.userMsg ? e.userMsg + ' ' : 'No pudimos registrar tu cita en este momento. ')));
-        var a = document.createElement('a'); a.href = waLink(waText(d)); a.target = '_blank'; a.rel = 'noopener';
-        a.textContent = 'Envíala por WhatsApp y te la confirmamos.'; errBox.appendChild(a);
-      } finally {
-        clearTimeout(timer); btnNext.disabled = false;
-        renderNextBtn();
+      if (!$('bk-hp').value) {
+        var w = window.open(waLink(waText(d)), '_blank');
+        if (w) { try { w.opener = null; } catch (e) {} } else { location.href = waLink(waText(d)); }
       }
+      done(d);
     }
     function done(d){
       bk.last = d;
-      $('bk-done-text').textContent = 'Listo, ' + d.name.split(' ')[0] + '. Te esperamos el ' + fmtDate(d.date).toLowerCase() + ' a las ' + fmtTime(d.time) +
-        ' en Automecanix ' + d.branch + '. Te enviamos la confirmación a ' + d.email + ' (si no la ves, revisa la carpeta de spam).';
+      $('bk-done-text').textContent = 'Listo, ' + d.name.split(' ')[0] + '. Abrimos WhatsApp con tu cita del ' + fmtDate(d.date).toLowerCase() + ' a las ' + fmtTime(d.time) +
+        ' en Automecanix ' + d.branch + '. Toca «Enviar» en WhatsApp y te confirmamos por ahí.';
       $('bk-done-wa').href = waLink(waText(d));
       show(5, true);
     }
@@ -1706,25 +1665,6 @@ button,input,select,textarea{font:inherit;color:inherit}
     form.addEventListener('submit', function(e){ e.preventDefault(); submitBooking(); });
     form.addEventListener('input', function(e){ if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); errBox.textContent = ''; } });
 
-    // Calendario (.ics)
-    function icsStamp(key, min){
-      var p = partsOf(key);
-      return new Date(Date.UTC(p.y, p.m - 1, p.d, Math.floor(min / 60) + 6, min % 60)).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-    }
-    function icsText(s){ return String(s).replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n'); }
-    $('bk-ics').addEventListener('click', function(){
-      var d = bk.last; if (!d) return;
-      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Automecanix//Citas//ES', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
-        'UID:' + Date.now() + '@automecanix', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''),
-        'DTSTART:' + icsStamp(d.date, d.time), 'DTEND:' + icsStamp(d.date, d.time + d.minutes),
-        'SUMMARY:' + icsText('Cita en Automecanix ' + d.branch),
-        'DESCRIPTION:' + icsText('Servicios: ' + d.services.join(', ') + '\nVehículo: ' + d.vehicle + ', placa ' + d.plate + '\nWhatsApp: 6058-8972'),
-        'LOCATION:' + icsText('Automecanix ' + d.branch + ', Costa Rica'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-      var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-      var a = document.createElement('a'); a.href = url; a.download = 'cita-automecanix.ics';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-    });
     $('bk-again').addEventListener('click', function(){
       form.reset(); svcInputs.forEach(function(i){ i.checked = false; });
       bk.date = ''; bk.time = null; readServices(); show(1, true);
