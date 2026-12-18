@@ -498,6 +498,19 @@ button,input,select,textarea{font:inherit;color:inherit}
   *{transition-duration:.01ms!important}
 }
 </style>
+<!-- Google Analytics 4: pon aquí el ID de medición (G-XXXXXXXXXX). Vacío = no se carga nada. -->
+<script>
+window.GA_ID = 'G-MK69EP9426';
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+if (window.GA_ID) {
+  var gs = document.createElement('script'); gs.async = true;
+  gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.GA_ID;
+  document.head.appendChild(gs);
+  gtag('js', new Date());
+  gtag('config', window.GA_ID);
+}
+</script>
 </head>
 <body>
 
@@ -1287,6 +1300,17 @@ button,input,select,textarea{font:inherit;color:inherit}
   var WA = '50660588972';
   function waLink(msg){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
 
+  // Analytics: clics a WhatsApp y llamadas (solo si GA está activo)
+  function track(name, params){ if (window.GA_ID && window.gtag) gtag('event', name, params || {}); }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var where = (a.closest('[id]') || {}).id || 'pagina';
+    if (href.indexOf('wa.me/') > -1) track('whatsapp_click', { link_location: where, link_text: (a.textContent || '').trim().slice(0, 60) });
+    else if (href.indexOf('tel:') === 0) track('phone_click', { link_location: where });
+  }, true);
+
   // WhatsApp links with prefilled messages
   document.querySelectorAll('[data-wa]').forEach(function(a){
     a.href = waLink(a.getAttribute('data-wa'));
@@ -1642,6 +1666,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       if (!validForm()) return;
       var d = bookingData();
       if (!$('bk-hp').value) {
+        track('generate_lead', { lead_type: 'cita', branch: d.branch, services: d.services.join(', ') });
         var w = window.open(waLink(waText(d)), '_blank');
         if (w) { try { w.opener = null; } catch (e) {} } else { location.href = waLink(waText(d)); }
       }
