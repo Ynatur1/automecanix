@@ -1,0 +1,127 @@
+/* Base compartida con index.html: colores, letra, botones, encabezado y pie. Si cambias algo allá, cámbialo aquí. */
+:root{
+  /* Paleta del Libro de Marca Automecanix */
+  --navy-950:#00142F; --navy-900:#001E47; --navy-800:#00275C; --navy-700:#002E6D; --navy-600:#005AD0; --navy-300:#A9BCE0; --navy-100:#E6EEFA;
+  --gold:#FFB71B; --gold-600:#E19A00; --gold-300:#FFDA8A; --gold-100:#FFF1D0;
+  --red:#A10000; --red-bright:#E40004; --grey:#737373; --grey-300:#A6A6A6; --grey-100:#D9D9D9;
+  --ink:#0F1F3A; --muted:#4F5B6E; --paper:#F4F6FB; --line:#DCE2F0; --white:#fff;
+  /* Tipografía: Nexa (principal). Urbanist es la alternativa web más cercana mientras no haya licencia web de Nexa. */
+  --display:"Nexa","Urbanist","Avenir Next",Arial,sans-serif;
+  --body:"Nexa","Urbanist","Avenir Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* Secundaria: Swiss 721 Black Condensed (recursos digitales). Barlow Condensed como alternativa web. */
+  --cond:"Swis721 BlkCn BT","Swiss 721 Black Condensed","Barlow Condensed","Arial Narrow",sans-serif;
+  --wrap:1200px; --r:16px;
+  --shadow:0 1px 2px rgba(0,30,71,.06),0 12px 32px -12px rgba(0,30,71,.2);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--white);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--display);font-weight:900;line-height:1.02;margin:0;letter-spacing:-.01em}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--gold);color:var(--navy-900);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid transparent;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease,border-color .2s ease;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-gold{background:var(--gold);color:var(--navy-900);box-shadow:0 10px 30px -10px rgba(255,183,27,.65)}
+.btn-gold:hover{background:#FFC53D;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-navy{background:var(--navy-700);color:#fff}
+.btn-navy:hover{background:var(--navy-600);transform:translateY(-2px)}
+.btn-outline{border-color:var(--navy-700);color:var(--navy-700)}
+.btn-outline:hover{background:var(--navy-700);color:#fff}
+.btn-sm{min-height:44px;padding:0 18px;font-size:13px}
+
+/* ---------- Eyebrow / headings ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--navy-600)}
+.eyebrow::before{content:"";width:34px;height:3px;background:var(--gold);transform:skewX(-30deg)}
+.on-dark .eyebrow{color:var(--gold)}
+.h2{font-size:clamp(32px,4.2vw,54px);font-weight:900;text-transform:uppercase;color:var(--navy-900)}
+.on-dark .h2{color:#fff}
+.h2 em{font-style:inherit;color:var(--navy-600)}
+.on-dark .h2 em{color:var(--gold)}
+.lead{font-size:19px;color:var(--muted);max-width:620px}
+.on-dark .lead{color:#C6D1EE}
+.section{padding:112px 0}
+.section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-bottom:56px}
+.section-head > div{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:720px}
+
+/* ---------- Logo (versión horizontal oficial, amarilla sobre fondo oscuro) ---------- */
+.logo{display:inline-flex;flex:none;align-items:center;text-decoration:none;color:var(--gold);line-height:0}
+.logo svg{height:50px;width:auto;aspect-ratio:414.6/100;overflow:visible}
+
+/* ---------- Header ---------- */
+.topbar{background:var(--navy-950);color:#C6D1EE;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}
+.topbar a{text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.topbar a:hover{color:var(--gold)}
+.topbar svg{width:15px;height:15px;color:var(--gold)}
+.topbar-left,.topbar-right{display:flex;gap:24px;align-items:center}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(0,30,71,.86);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid rgba(255,255,255,.08);transition:background .3s ease,box-shadow .3s ease}
+.site-header.scrolled{background:rgba(0,20,47,.96);box-shadow:0 10px 30px -14px rgba(0,0,0,.6)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
+.nav-links{display:flex;align-items:center;gap:0;list-style:none;margin:0;padding:0}
+.nav-links a{display:inline-flex;align-items:center;white-space:nowrap;min-height:44px;padding:0 10px;border-radius:999px;color:#DCE4F7;text-decoration:none;font-weight:600;font-size:15px;transition:color .2s,background .2s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.menu-btn{display:none;width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;align-items:center;justify-content:center;cursor:pointer}
+.menu-btn svg{width:24px;height:24px}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--navy-950);color:#C6D1EE;padding:80px 0 36px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.footer h4{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.16em;color:#fff;margin-bottom:16px}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.footer ul a{text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:32px}
+.footer ul a:hover{color:var(--gold)}
+.footer ul svg{width:16px;height:16px;color:var(--gold)}
+.footer-brand{display:grid;gap:18px;align-content:start;justify-items:start}
+.footer-brand .logo svg{height:60px}
+.footer-brand p{max-width:320px}
+.socials{display:flex;gap:10px}
+.socials a{width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;transition:all .2s}
+.socials a:hover{background:var(--gold);color:var(--navy-900);border-color:var(--gold)}
+.socials svg{width:20px;height:20px}
+.footer-bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#8E9CC4}
+
+/* ---------- Floating WhatsApp ---------- */
+.float-wa{position:fixed;right:22px;bottom:22px;z-index:60;display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 22px 0 18px;border-radius:999px;background:#1FAF5A;color:#fff;text-decoration:none;font-weight:700;box-shadow:0 16px 40px -12px rgba(0,0,0,.45);transition:transform .2s}
+.float-wa:hover{transform:translateY(-3px)}
+.float-wa svg{width:26px;height:26px}
+.float-wa::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #1FAF5A;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+
+/* ---------- Reveal ---------- */
+
+.input{width:100%;min-height:56px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:17px}
+@media (max-width:1080px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:1240px){
+  .menu-btn{display:inline-flex}
+  .nav-links{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:12px 24px 24px;background:var(--navy-950);border-bottom:1px solid rgba(255,255,255,.1);display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{min-height:52px;font-size:18px;border-radius:10px}
+}
+@media (max-width:960px){
+  .nav-cta .btn-gold{display:none}
+  .topbar-right{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .footer-grid{grid-template-columns:minmax(0,1fr)}
+  .btn{white-space:normal;text-align:center;line-height:1.1;padding-top:10px;padding-bottom:10px}
+  .logo svg{height:40px}
+  .topbar-left a:nth-child(2){display:none}
+  .float-wa span{display:none}
+  .float-wa{padding:0;width:60px;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float-wa::before{animation:none}*{transition-duration:.01ms!important}}

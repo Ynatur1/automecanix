@@ -97,7 +97,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .section-head > div{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:720px}
 
 /* ---------- Logo (versión horizontal oficial, amarilla sobre fondo oscuro) ---------- */
-.logo{display:inline-flex;align-items:center;text-decoration:none;color:var(--gold);line-height:0}
+.logo{display:inline-flex;flex:none;align-items:center;text-decoration:none;color:var(--gold);line-height:0}
 .logo svg{height:50px;width:auto;aspect-ratio:414.6/100;overflow:visible}
 
 /* ---------- Header ---------- */
@@ -110,8 +110,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(0,30,71,.86);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid rgba(255,255,255,.08);transition:background .3s ease,box-shadow .3s ease}
 .site-header.scrolled{background:rgba(0,20,47,.96);box-shadow:0 10px 30px -14px rgba(0,0,0,.6)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:78px}
-.nav-links{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
-.nav-links a{display:inline-flex;align-items:center;white-space:nowrap;min-height:44px;padding:0 14px;border-radius:999px;color:#DCE4F7;text-decoration:none;font-weight:600;font-size:16px;transition:color .2s,background .2s}
+.nav-links{display:flex;align-items:center;gap:0;list-style:none;margin:0;padding:0}
+.nav-links a{display:inline-flex;align-items:center;white-space:nowrap;min-height:44px;padding:0 10px;border-radius:999px;color:#DCE4F7;text-decoration:none;font-weight:600;font-size:15px;transition:color .2s,background .2s}
 .nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .nav-cta{display:flex;align-items:center;gap:12px}
 .menu-btn{display:none;width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;align-items:center;justify-content:center;cursor:pointer}
@@ -155,6 +155,22 @@ button,input,select,textarea{font:inherit;color:inherit}
 .marquee-group{display:flex;align-items:center;gap:36px;padding:18px 18px;font-family:var(--cond);font-weight:900;font-size:30px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .marquee-group b{width:12px;height:12px;background:var(--navy-900);transform:rotate(45deg);display:block;flex:none}
 @keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- Productos ---------- */
+.prod-search{display:flex;gap:12px;max-width:720px;margin:-24px 0 32px}
+.prod-search .input{flex:1;min-width:0}
+.cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cat-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.cat-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.cat-photo{display:grid;place-items:center;height:210px;padding:20px;background:var(--paper)}
+.cat-photo img{width:100%;height:100%;min-height:0;object-fit:contain}
+.cat-photo--full{padding:0}.cat-photo--full img{object-fit:cover}
+.cat-text{display:grid;gap:4px;padding:20px 22px 0;color:var(--muted);font-size:16px}
+.cat-text b{font-family:var(--display);font-weight:900;font-size:22px;line-height:1.1;text-transform:uppercase;color:var(--navy-900)}
+.cat-card .go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:12px 22px 20px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--navy-600)}
+.cat-card .go svg{width:18px;height:18px}
+@media (max-width:960px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cat-grid{gap:12px}.cat-photo{height:120px;padding:12px}.cat-photo--full{padding:0}.cat-text{padding:14px 14px 0;font-size:14px}.cat-text b{font-size:17px}.cat-card .go{padding:10px 14px 14px;font-size:11px;letter-spacing:.06em}.prod-search .btn{padding:0 18px}}
 
 /* ---------- Services ---------- */
 .services{background:var(--paper)}
@@ -452,13 +468,14 @@ button,input,select,textarea{font:inherit;color:inherit}
   .racing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer-grid{grid-template-columns:1fr 1fr}
-  .nav-links a{padding:0 10px;font-size:15px}
 }
-@media (max-width:960px){
+@media (max-width:1240px){
   .menu-btn{display:inline-flex}
   .nav-links{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:12px 24px 24px;background:var(--navy-950);border-bottom:1px solid rgba(255,255,255,.1);display:none}
   .nav-links.open{display:flex}
   .nav-links a{min-height:52px;font-size:18px;border-radius:10px}
+}
+@media (max-width:960px){
   .nav-cta .btn-gold{display:none}
   .hero-inner,.panel,.decoder-grid,.quote-grid,.faq-grid{grid-template-columns:minmax(0,1fr)}
   .hero-visual{justify-self:center;max-width:620px;margin-top:8px}
@@ -567,6 +584,7 @@ if (window.GA_ID) {
     </a>
     <nav aria-label="Principal">
       <ul class="nav-links" id="nav-links">
+        <li><a href="productos.html">Productos</a></li>
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#marcas">Marcas</a></li>
         <li><a href="#agendar">Agendar cita</a></li>
@@ -641,6 +659,56 @@ if (window.GA_ID) {
     <div class="marquee-group"><span>Lubricantes Repsol</span><b></b><span>Llantas Dunlop</span><b></b><span>Llantas Falken</span><b></b><span>Llantas Maxxis</span><b></b><span>Llantas BKT</span><b></b><span>Lubricantes Mannol</span><b></b><span>SuperS</span><b></b><span>Baterías Full Power y PowerMax</span><b></b><span>Filtros Millard</span><b></b><span>5 sucursales</span><b></b><span>Cotiza al 6058-8972</span><b></b></div>
   </div>
 </div>
+
+<!-- ================= PRODUCTOS ================= -->
+<section class="section" id="productos" aria-labelledby="prod-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow reveal">Productos</span>
+        <h2 class="h2 reveal d1" id="prod-title">Busca tu producto y <em>cotízalo ya.</em></h2>
+      </div>
+      <p class="lead reveal d2">Encuentra la medida, el aceite o la batería que necesitas, mira la ficha técnica y pide el precio por WhatsApp.</p>
+    </div>
+    <form class="prod-search reveal" action="productos.html" role="search">
+      <label class="sr-only" for="prod-q">Buscar productos</label>
+      <input class="input" id="prod-q" name="q" type="search" placeholder="Ej.: 265/70R16, 20W-50, filtro Hilux" autocomplete="off" enterkeyhint="search">
+      <button class="btn btn-navy" type="submit">Buscar</button>
+    </form>
+    <div class="cat-grid">
+      <a class="cat-card reveal" href="productos.html?cat=llantas">
+        <span class="cat-photo"><img src="assets/categorias/llantas.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="cat-text"><b>Llantas</b><span>Auto, SUV, moto, camión, agrícola y más.</span></span>
+        <span class="go">Ver productos<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="cat-card reveal" href="productos.html?cat=lubricantes">
+        <span class="cat-photo"><img src="assets/categorias/lubricantes.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="cat-text"><b>Lubricantes</b><span>Aceites, refrigerantes, frenos y cuidado.</span></span>
+        <span class="go">Ver productos<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="cat-card reveal" href="productos.html?cat=baterias">
+        <span class="cat-photo"><img src="assets/categorias/baterias.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="cat-text"><b>Baterías</b><span>Para auto, pickup y camión.</span></span>
+        <span class="go">Ver productos<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="cat-card reveal" href="productos.html?cat=filtros">
+        <span class="cat-photo"><img src="assets/categorias/filtros.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="cat-text"><b>Filtros</b><span>Aceite, aire, cabina y combustible.</span></span>
+        <span class="go">Ver productos<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="cat-card reveal" href="productos.html?cat=motopartes">
+        <span class="cat-photo"><img src="assets/categorias/moto.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="cat-text"><b>Partes de moto</b><span>Cadenas, piñones y kits de arrastre.</span></span>
+        <span class="go">Ver productos<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="cat-card reveal" href="productos.html?cat=mangueras">
+        <span class="cat-photo cat-photo--full"><img src="assets/categorias/mangueras.webp" alt="" loading="lazy" decoding="async"></span>
+        <span class="cat-text"><b>Mangueras</b><span>Hidráulicas, industriales y sus acoples.</span></span>
+        <span class="go">Ver productos<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <!-- ================= MARCAS ================= -->
 <section class="section brands-section" id="marcas" aria-labelledby="marcas-title">
