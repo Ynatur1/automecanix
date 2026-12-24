@@ -893,7 +893,7 @@ if (window.GA_ID) {
         <span class="eyebrow reveal">Agenda tu cita</span>
         <h2 class="h2 reveal d1" id="book-title">Reserva tu espacio <em>en línea.</em></h2>
       </div>
-      <p class="lead reveal d2">Elige los servicios, la sucursal, el día y la hora. Tu solicitud nos llega por WhatsApp y te confirmamos la cita por ahí mismo.</p>
+      <p class="lead reveal d2">Elige los servicios, la sucursal, el día y la hora. Cada hora es para una sola persona: al reservarla queda apartada para ti y nos envías los datos por WhatsApp.</p>
     </div>
 
     <div class="booker reveal" id="booker">
@@ -956,7 +956,7 @@ if (window.GA_ID) {
         <!-- Paso 4: datos -->
         <form class="bk-panel" data-panel="4" id="bk-form" novalidate aria-labelledby="bk-t4" hidden>
           <h3 class="bk-title" id="bk-t4" tabindex="-1">Tus datos y tu vehículo</h3>
-          <p class="bk-sub">Al terminar se abre WhatsApp con tu cita lista para enviarnos. Te confirmamos por ahí.</p>
+          <p class="bk-sub">Al terminar apartamos tu hora y se abre WhatsApp con tu cita lista para enviarnos.</p>
           <div class="bk-form">
             <div class="field full"><label for="bk-name">Nombre completo <span class="req">*</span></label><input class="input" id="bk-name" name="name" type="text" autocomplete="name" required></div>
             <div class="field"><label for="bk-phone">Teléfono <span class="req">*</span></label><input class="input" id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="8888-8888" required></div>
@@ -974,7 +974,7 @@ if (window.GA_ID) {
         <div class="bk-panel bk-done" data-panel="5" hidden>
           <span class="ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
           <h3 class="bk-title" id="bk-t5" tabindex="-1">¡Ya casi! Envíanos tu cita</h3>
-          <p class="bk-sub" id="bk-done-text">Abrimos WhatsApp con los datos de tu cita. Toca «Enviar» y te confirmamos por ahí.</p>
+          <p class="bk-sub" id="bk-done-text">Apartamos tu hora. Toca «Enviar» en WhatsApp para que nos lleguen tus datos.</p>
           <div class="bk-done-actions">
             <a class="btn btn-gold" id="bk-done-wa" href="https://wa.me/50660588972" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Abrir WhatsApp de nuevo</a>
           </div>
@@ -1267,7 +1267,7 @@ if (window.GA_ID) {
     <div class="faq-list">
       <details class="reveal" open>
         <summary>¿Cómo agendo una cita?<span class="plus"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-        <p>En la sección «Agenda tu cita»: elige los servicios, la sucursal, la fecha y la hora, y completa tus datos. Se abre WhatsApp con tu cita lista: envíala y te confirmamos por ahí. Para cambiar o cancelar tu cita, escríbenos por WhatsApp al 6058-8972.</p>
+        <p>En la sección «Agenda tu cita»: elige los servicios, la sucursal, la fecha y la hora, y completa tus datos. Apartamos esa hora para ti y se abre WhatsApp con tu cita lista: envíala para que nos lleguen tus datos. Para cambiar o cancelar tu cita, escríbenos por WhatsApp al 6058-8972.</p>
       </details>
       <details class="reveal">
         <summary>¿Cómo puedo cotizar?<span class="plus"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
@@ -1504,8 +1504,10 @@ if (window.GA_ID) {
   render();
 
   // ---------- Agenda de citas ----------
-  // Las citas se envían por WhatsApp al 6058-8972; el equipo las confirma por ahí.
-  var busy = {};   // horarios llenos por sucursal y fecha: { 'Liberia|2026-12-09': [540, 570] }
+  // Cada cita se registra en el Apps Script "Citas Automecanix" (Google), que permite una sola por sucursal,
+  // fecha y hora, y luego se envía por WhatsApp al 6058-8972. Código: herramientas/citas-apps-script.gs
+  var BOOKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwopu5_wgstJerrxYgvYd8eXEXAPvgPBCr90CEhnCOewJ_z3FGKiVgVTBUNUM4BjI4b/exec';
+  var busy = {};   // horas reservadas por sucursal y fecha: { 'Liberia|2026-12-09': [540, 570] }
   var OPEN_MIN = 8 * 60;                       // abre 8:00 a. m.
   function closeMin(dow){ return dow === 0 ? 0 : (dow === 6 ? 12 * 60 : 17 * 60); } // dom cerrado · sáb 12:00 · L-V 5:00 p. m.
   var STEP_MIN = 30, LEAD_MIN = 60, MAX_DAYS = 60;
@@ -1626,26 +1628,20 @@ if (window.GA_ID) {
 
     // ----- Paso 3: horas -----
     function renderSlots(){
-      var box = $('bk-slots'), list = slotsFor(bk.date), close = closeMin(utcOf(bk.date).getUTCDay());
+      var box = $('bk-slots'), close = closeMin(utcOf(bk.date).getUTCDay());
+      var full = busy[bk.branch + '|' + bk.date] || [];
+      if (bk.time !== null && full.indexOf(bk.time) >= 0) { bk.time = null; renderSummary(); }
+      var list = slotsFor(bk.date).filter(function(s){ return full.indexOf(s) < 0; }); // las horas reservadas no se muestran
       box.innerHTML = '';
       $('bk-slots-sub').textContent = fmtDate(bk.date) + ' · hora de Costa Rica · tiempo estimado ' + fmtDur(bk.minutes) + '.';
       if (!list.length) {
         var e = document.createElement('p'); e.className = 'bk-empty';
-        e.textContent = 'No quedan horarios con tiempo suficiente para tus servicios ese día. Elige otra fecha.';
+        e.textContent = 'No quedan horas libres para tus servicios ese día. Elige otra fecha.';
         box.appendChild(e);
       }
-      var full = busy[bk.branch + '|' + bk.date] || [];
-      if (bk.time !== null && full.indexOf(bk.time) >= 0) { bk.time = null; renderSummary(); }
       list.forEach(function(s){
         var b = document.createElement('button'); b.type = 'button'; b.className = 'bk-slot';
         b.setAttribute('aria-pressed', String(s === bk.time));
-        if (full.indexOf(s) >= 0) {
-          b.disabled = true;
-          var t0 = document.createElement('span'); t0.textContent = fmtTime(s); b.appendChild(t0);
-          var f0 = document.createElement('small'); f0.textContent = 'Lleno'; b.appendChild(f0);
-          b.setAttribute('aria-label', fmtTime(s) + ', sin espacio');
-          box.appendChild(b); return;
-        }
         var t = document.createElement('span'); t.textContent = fmtTime(s); b.appendChild(t);
         var tight = close - (s + bk.minutes) < 30;
         if (tight) { var sm = document.createElement('small'); sm.textContent = 'Ajustado'; b.appendChild(sm); }
@@ -1664,7 +1660,28 @@ if (window.GA_ID) {
       }
     }
 
-    function loadBusy(){}
+    function api(url, opts, ms){
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      if (ctrl) opts.signal = ctrl.signal;
+      var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, ms);
+      return fetch(url, opts).then(function(r){ return r.json(); }).finally(function(){ clearTimeout(timer); });
+    }
+    // Consulta las horas reservadas y luego muestra las libres. Si falla, se muestran todas: al enviar se revisa de nuevo.
+    var busyReq = 0;
+    function loadBusy(){
+      var key = bk.branch + '|' + bk.date, req = ++busyReq;
+      $('bk-slots').innerHTML = ''; $('bk-slot-note').textContent = '';
+      $('bk-slots-sub').textContent = 'Consultando las horas disponibles…';
+      btnNext.disabled = true;
+      api(BOOKING_ENDPOINT + '?action=busy&branch=' + encodeURIComponent(bk.branch) + '&date=' + encodeURIComponent(bk.date), {}, 12000)
+        .then(function(res){ if (res && res.ok) busy[key] = (res.full || []).map(Number); })
+        .catch(function(){})
+        .then(function(){
+          if (req !== busyReq) return;
+          btnNext.disabled = false;
+          if (bk.step === 3) renderSlots();
+        });
+    }
 
     // ----- Navegación -----
     function renderNextBtn(){
@@ -1673,7 +1690,7 @@ if (window.GA_ID) {
       var u = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); u.setAttribute('aria-hidden', 'true');
       var use = document.createElementNS('http://www.w3.org/2000/svg', 'use'); use.setAttribute('href', last ? '#i-wa' : '#i-arrow'); u.appendChild(use);
       btnNext.className = 'btn ' + (last ? 'btn-gold' : 'btn-navy');
-      btnNext.appendChild(document.createTextNode(last ? 'Enviar por WhatsApp' : 'Continuar'));
+      btnNext.appendChild(document.createTextNode(last ? 'Reservar y enviar por WhatsApp' : 'Continuar'));
       btnNext.appendChild(u);
     }
     function show(step, focus){
@@ -1689,7 +1706,7 @@ if (window.GA_ID) {
       nav.hidden = step === 5;
       renderNextBtn();
       if (step === 2) renderCal();
-      if (step === 3) { renderSlots(); loadBusy(); }
+      if (step === 3) loadBusy(); else { busyReq++; btnNext.disabled = false; }
       errBox.textContent = '';
       if (focus) {
         var h = booker.querySelector('[data-panel="' + step + '"] .bk-title');
@@ -1730,20 +1747,48 @@ if (window.GA_ID) {
         '\n• Fecha: ' + fmtDate(d.date) + '\n• Hora: ' + fmtTime(d.time) + '\n• Vehículo: ' + d.vehicle + ', placa ' + d.plate +
         '\n• Nombre: ' + d.name + ' · ' + d.phone + (d.notes ? '\n• Comentario: ' + d.notes : '');
     }
+    var sending = false;
     function submitBooking(){
-      if (!validForm()) return;
+      if (sending || !validForm()) return;
       var d = bookingData();
-      if (!$('bk-hp').value) {
-        track('generate_lead', { lead_type: 'cita', branch: d.branch, services: d.services.join(', ') });
-        var w = window.open(waLink(waText(d)), '_blank');
-        if (w) { try { w.opener = null; } catch (e) {} } else { location.href = waLink(waText(d)); }
-      }
-      done(d);
+      if ($('bk-hp').value) { done(d); return; } // probable spam: no se envía
+      sending = true; errBox.textContent = '';
+      btnNext.disabled = true; btnBack.disabled = true; btnNext.textContent = 'Reservando tu hora…';
+      // La ventana se abre ya, con el clic: después de esperar la respuesta el navegador la bloquearía.
+      var w = window.open('', '_blank');
+      if (w) { try { w.document.title = 'Automecanix'; w.document.body.style.cssText = 'font:18px sans-serif;padding:32px;color:#001E47'; w.document.body.textContent = 'Reservando tu hora en Automecanix…'; } catch (e) {} }
+      var error = '';
+      api(BOOKING_ENDPOINT, { method: 'POST', body: JSON.stringify({
+        name: d.name, phone: d.phone, plate: d.plate, vehicle: d.vehicle, notes: d.notes,
+        branch: d.branch, date: d.date, time: d.time, minutes: d.minutes, services: d.services,
+        dateText: fmtDate(d.date), timeText: fmtTime(d.time), endText: fmtTime(d.time + d.minutes), _honey: ''
+      }) }, 30000)
+        .then(function(res){ if (!res || !res.ok) error = (res && res.error) || 'server'; })
+        .catch(function(){ error = 'server'; })
+        .then(function(){
+          sending = false; btnNext.disabled = false; btnBack.disabled = false; renderNextBtn();
+          if (!error) {
+            var link = waLink(waText(d));
+            track('generate_lead', { lead_type: 'cita', branch: d.branch, services: d.services.join(', ') });
+            done(d);
+            if (w && !w.closed) { try { w.opener = null; } catch (e) {} w.location.replace(link); } else location.href = link;
+            return;
+          }
+          if (w) w.close();
+          if (error === 'full' || error === 'invalid') {
+            bk.time = null; renderSummary(); show(3, true);
+            errBox.textContent = error === 'full' ? 'Alguien acaba de reservar esa hora. Elige otra, por favor.' : 'Esa hora ya no está disponible. Elige otra, por favor.';
+            return;
+          }
+          errBox.appendChild(document.createTextNode(error === 'limit' ? 'Ya registramos varias citas con este teléfono hoy. ' : 'No pudimos apartar tu hora. Intenta de nuevo o '));
+          var a = document.createElement('a'); a.href = waLink(waText(d) + '\n(La página no pudo apartar la hora: por confirmar)'); a.target = '_blank'; a.rel = 'noopener';
+          a.textContent = error === 'limit' ? 'Escríbenos por WhatsApp para agendar otra.' : 'escríbenos por WhatsApp para confirmarla.'; errBox.appendChild(a);
+        });
     }
     function done(d){
       bk.last = d;
-      $('bk-done-text').textContent = 'Listo, ' + d.name.split(' ')[0] + '. Abrimos WhatsApp con tu cita del ' + fmtDate(d.date).toLowerCase() + ' a las ' + fmtTime(d.time) +
-        ' en Automecanix ' + d.branch + '. Toca «Enviar» en WhatsApp y te confirmamos por ahí.';
+      $('bk-done-text').textContent = 'Listo, ' + d.name.split(' ')[0] + '. Apartamos tu hora: ' + fmtDate(d.date).toLowerCase() + ' a las ' + fmtTime(d.time) +
+        ' en Automecanix ' + d.branch + '. Toca «Enviar» en WhatsApp para que nos lleguen tus datos.';
       $('bk-done-wa').href = waLink(waText(d));
       show(5, true);
     }
