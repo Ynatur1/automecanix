@@ -125,3 +125,4 @@ button,input,select,textarea{font:inherit;color:inherit}
   .float-wa{padding:0;width:60px;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float-wa::before{animation:none}*{transition-duration:.01ms!important}}
+@media (min-width:1241px){.nav-solo-menu{display:none}}
